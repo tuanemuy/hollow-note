@@ -121,7 +121,7 @@ current scopeの保管ファイル・ノート増減を集計する。`storage.f
 6. `ConflictError("OPTIMISTIC_LOCK_FAILURE")` が返ったら読み直して再適用する（最大 5 回）
 7. 上限を超えた場合は `usage.storageExceeded` を発行する
 
-6 の再試行はこのユースケースが個別に組む。`storage_quotas` はイベント駆動で更新されるホット行で、`ConflictError` を再配送に委ねると同じ競合が繰り返し起きて再配送ループになりやすいため、ここでは読み直して再適用する。汎用の OCC 再試行デコレーターを置かない方針（CLAUDE.md）とは別で、必要なユースケースが個別に組むことは `docs/backend_implementation_example.md` が認めている。
+6 の再試行はこのユースケースが個別に組む。`storage_quotas` はイベント駆動で更新されるホット行で、`ConflictError` を再配送に委ねると同じ競合が繰り返し起きて再配送ループになりやすいため、ここでは読み直して再適用する。汎用の OCC 再試行デコレーターを置かない方針（AGENTS.md）とは別で、必要なユースケースが個別に組むことは `docs/backend_implementation_example.md` が認めている。
 
 冪等性はイベント ID による重複排除で担保する（`IdempotencyStore`。[domains/index.md](../domains/index.md)）。加減算は同じイベントの再適用が非可換で、処理そのものからは冪等性を引き出せないため、重複排除が必須となる購読者にあたる。記録と更新が同一 UoW のため、途中で失敗すれば処理済みの記録ごと巻き戻り、再配送で安全にやり直せる。`subtract` の 0 丸めは防御的措置にすぎず、冪等性の根拠ではない。
 

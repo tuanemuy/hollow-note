@@ -4,7 +4,7 @@ HTTP 境界で下す決定を 1 か所に集める。扱うのは資格情報の
 
 ## この文書の役割
 
-ドメインとユースケースは「何が正しいか」を定め、それをどう運ぶかは定めない。`CLAUDE.md` の方針が「HTTP status mapping is presentation-only」「Errors themselves do not carry transport concerns」であるためで、Cookie の属性やステータス番号をドメイン／ユースケース文書に書くと、同じ決定が複数の文書に散り、転送手段を変えるたびに内側の層の文書を書き換えることになる。
+ドメインとユースケースは「何が正しいか」を定め、それをどう運ぶかは定めない。`AGENTS.md` の方針が「HTTP status mapping is presentation-only」「Errors themselves do not carry transport concerns」であるためで、Cookie の属性やステータス番号をドメイン／ユースケース文書に書くと、同じ決定が複数の文書に散り、転送手段を変えるたびに内側の層の文書を書き換えることになる。
 
 この分担は既に一部で成立している。`SharePass`（[domains/note.md](../domains/note.md)）と `ExportTicket`（[usecases/note.md](../usecases/note.md) の「共通: ExportTicket」）は「署名と検証は presentation 層の責務」とだけ書き、手段を内側に持ち込んでいない。本文書はその委譲先であり、次を正典とする。
 
@@ -196,7 +196,7 @@ PDF 書き出しの結果に到達するための証（[usecases/note.md](../use
 
 ## HTTP ステータスの対応
 
-エラーは `kind` タグ付きの直列化形式を持ち、ステータスへの対応づけは presentation 層のみが行う（`CLAUDE.md`）。したがって対応表はここが唯一の正典であり、ユースケース文書はステータスを書かない。
+エラーは `kind` タグ付きの直列化形式を持ち、ステータスへの対応づけは presentation 層のみが行う（`AGENTS.md`）。したがって対応表はここが唯一の正典であり、ユースケース文書はステータスを書かない。
 
 ### `kind` による既定の対応
 

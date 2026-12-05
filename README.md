@@ -45,7 +45,7 @@ spec/                 # the canon for the requirements and design in force (see 
 
 The workspace has exactly two package globs, `apps/*` and `packages/*`.
 
-For the deeper rationale, see [`CLAUDE.md`](CLAUDE.md), [`docs/backend_implementation_example.md`](docs/backend_implementation_example.md), and [`docs/frontend_implementation_example.md`](docs/frontend_implementation_example.md).
+For the deeper rationale, see [`AGENTS.md`](AGENTS.md), [`docs/backend_implementation_example.md`](docs/backend_implementation_example.md), and [`docs/frontend_implementation_example.md`](docs/frontend_implementation_example.md).
 
 ## Reference runtime
 

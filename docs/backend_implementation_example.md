@@ -2,7 +2,7 @@
 
 The Note and Identity domains are the canonical examples. When adding a new domain, just follow the same structure.
 
-> For principles and abstract concepts, see `CLAUDE.md`. For the design this code implements, see `spec/` — port contracts in `spec/domains/`, flows in `spec/usecases/`, and the decisions behind both in `spec/adr/`. This document is a collection of copy-and-adapt patterns for "how to actually write the code".
+> For principles and abstract concepts, see `AGENTS.md`. For the design this code implements, see `spec/` — port contracts in `spec/domains/`, flows in `spec/usecases/`, and the decisions behind both in `spec/adr/`. This document is a collection of copy-and-adapt patterns for "how to actually write the code".
 
 ## File Layout
 
@@ -590,7 +590,7 @@ Routing lives in exactly one place: `application/workers/subscribers.ts`. A cons
 
 ### Delivery contract (pitfalls the consumer implementation must guard against)
 
-As stated in the CLAUDE.md key concepts, the Outbox operates with **at-least-once delivery / no ordering**. Write the consumer on that premise. The "why" of the principle is in CLAUDE.md; here we expand on "what the implementation must guard against".
+As stated in the AGENTS.md key concepts, the Outbox operates with **at-least-once delivery / no ordering**. Write the consumer on that premise. The "why" of the principle is in AGENTS.md; here we expand on "what the implementation must guard against".
 
 - **At-least-once (the same event arrives two or more times)** — the relay worker operates in the order "dispatch succeeds → mark the outbox row processed". If dispatch goes through but the process dies just before `finalize`, the same event is re-dispatched in the next round. Write the consumer so that **processing the same event N times produces the same result**.
   - Decide by the **commutativity of the effect, not by the subscriber's name** (spec/adr/045). A delete or an overwrite reaches the same terminal state on a re-run: skip the store and state the idempotence basis in that usecase's JSDoc. Only non-commutative effects (increments, aggregation) need duplicate suppression. No subscriber routes through `IdempotencyStore` today, and each one documents why.
