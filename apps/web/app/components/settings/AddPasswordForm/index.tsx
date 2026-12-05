@@ -22,7 +22,7 @@ import { displayError } from "@/presentation/errorDisplay";
  *
  * 送信そのもの（`addPasswordFn` と楽観的なリスト追加）は親の島が所有し、
  * ここは入力と「追加中 / 失敗」の表示だけを持つ — 追加はリストの増減
- * なので、楽観的状態は親にしか置けない（CLAUDE.md 所有権の規則）。
+ * なので、楽観的状態は親にしか置けない（AGENTS.md 所有権の規則）。
  *
  * ネイティブの `<dialog>` を `showModal()` で開く。フォーカストラップは
  * 要素側の仕様に任せるが、Esc による閉じは送信中だけ塞ぐ — 失敗文言は

@@ -17,7 +17,7 @@ import type { NoteListOwner } from "./action";
  * P-10 の一覧を所有する島（PAGE-p10-007）。
  *
  * 移動は**一覧メンバーシップの変更**（移動元の一覧からノートが消える）
- * なので、CLAUDE.md「Frontend」の所有権の規則どおり親であるこの一覧が
+ * なので、AGENTS.md「Frontend」の所有権の規則どおり親であるこの一覧が
  * `useOptimistic` と server function を持つ。行に持たせると、楽観的な
  * 除去が行を先にアンマウントして失敗表示ごと消えてしまう。
  *

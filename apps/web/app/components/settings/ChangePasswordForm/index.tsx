@@ -25,7 +25,7 @@ import { changePasswordFn } from "@/routes/settings/-action";
  * 「パスワードを変更」パネル）。
  *
  * リストの増減を起こさない葉なので、server function・pending・エラー
- * 表示を自分で持つ（CLAUDE.md 所有権の規則）。現在のセッション
+ * 表示を自分で持つ（AGENTS.md 所有権の規則）。現在のセッション
  * トークンは Cookie から server function が読むので、ここでは扱わない。
  */
 
